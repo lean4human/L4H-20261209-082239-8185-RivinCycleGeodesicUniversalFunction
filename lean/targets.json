@@ -24,6 +24,30 @@
           "value": "该闭式给出了区间内部每个固定参数处积和式的精确指数衰减率，其中中点的衰减率由奇数维极限给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension zero has no effect on atTop. The positive even midpoint has zero permanent. The literal entry quotient is used inside (0,1), and the formula extends through the endpoints by x cot(x) tending to one as x tends to zero.",
+        "correspondence": {
+          "conclusion": "The rate converges pointwise to 1−πδ cot(πδ) at each nonmidpoint interior t and converges to one along the odd-dimensional midpoint sequence.",
+          "correspondence": "Both Lean conjuncts use Tendsto atTop into the real neighborhood of the claimed value. The paper's displayed midpoint scale 2 exp(−n) gives limiting normalized negative logarithm one along odd n. The closed form takes the same value at one half.",
+          "definitions": "The complex circulant has Eq. (2)'s numerator, dimension factor and index difference ℓ−j+t. Mathlib supplies the permanent, complex norm, real natural logarithm and cotangent. The closed formula uses the minimum of t and 1−t.",
+          "hypotheses": "The time t is real and fixed within (0,1). Away from one half all sufficiently large natural dimensions apply. At one half the dimension runs over 2m+1 because positive even dimensions have zero permanent.",
+          "reviewer": "site-review-N2sCHO5ZjI-H6W9LjVQVWzlqQtSBL8YmQPChCylOov0",
+          "scope": "The target covers the closed-form question in §8.4(3) and its restatement in §8.2. The separate §8.4(2) signed midpoint expansion belongs to Problem 2. Observation 4's zero endpoint values are obtained by continuous extension of the interior formula.",
+          "source_statement": "Igor Rivin, arXiv:2602.10141v3, §8.4(3), p. 19, asks for the universal function's closed form. Section 8.2, p. 18, repeats the question. Section 4.1, Eq. (2) and Observations 4–5, pp. 7–8, define the matrix and rate and supply the midpoint context."
+        },
+        "dependencies": "The proposition imports Mathlib for matrices, permanent, real and complex analysis and topological limits. The separate proof submission expands these definitions to apply the pinned CycleGeodesic.result3, whose proof uses the finite product and the midpoint estimate.",
+        "domains": "Fin n indexes the rows and columns from zero through n−1. The entries are complex and both the rate and its limit are real. The midpoint dimension is a positive odd natural.",
+        "evidence": {
+          "audit_sha256": "f97bd453ea3e44e274c0cecd4e62e005fd3b779c9deaccda7e8d33d088187278",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e78e3776f591dc9e9195b137c4fe34f9da15d290008b9d48e432dad4e02e38d"
+        },
+        "nonvacuity": "The nonmidpoint domain contains t=1/4 and t=3/4, with the same limit 1−π/4. All positive odd dimensions occur in the midpoint limit and the exact product is nonzero there.",
+        "preparer": "site-publication-071f2051d28742ac3cb377ec1b35f801d96a498d",
+        "reviewer": "site-review-N2sCHO5ZjI-H6W9LjVQVWzlqQtSBL8YmQPChCylOov0",
+        "source_sha256": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4",
+        "target_digest": "0c0005d1b36db8e40859f80fa90228a3055b2d591e47506193d8ff32ce0784af"
+      },
       "source": {
         "authors": [
           "Igor Rivin"
@@ -34,7 +58,7 @@
         "revision": "071f2051d28742ac3cb377ec1b35f801d96a498d",
         "sha256": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c0005d1b36db8e40859f80fa90228a3055b2d591e47506193d8ff32ce0784af"
     }
   }
