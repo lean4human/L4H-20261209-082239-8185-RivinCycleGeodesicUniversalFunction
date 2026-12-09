@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-082239-8185-RivinCycleGeodesicUniversalFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Rivin asks for a closed form of the limiting logarithmic rate of the permanent along the geodesic from the identity to the $n$-cycle permutation matrix. For real $0<t<1$ let $\\delta(t)=\\min(t,1-t)$. Is the universal function on the interior given by\n\n$$f(t)=1-\\pi\\delta(t)\\cot\\bigl(\\pi\\delta(t)\\bigr)?$$\n\nPrecisely, does $r_n(t)\\to f(t)$ as $n\\to\\infty$ for every fixed real $0<t<1$ with $t\\ne\\tfrac12$, and does $r_{2m+1}(\\tfrac12)\\to 1$ as $m\\to\\infty$?\n\nAt $t=\\tfrac12$ the permanent vanishes in positive even dimensions, so the real logarithmic rate at the midpoint is taken along odd dimensions. The endpoint values $f(0)=f(1)=0$ describe the continuous extension of the interior formula.",
+          "title": "Rivin’s Open Problem 3 on the universal function of the cycle geodesic",
+          "value": "The formula gives the exact exponential decay rate of the permanent for each fixed interior parameter, with the midpoint rate supplied by the odd dimensions."
+        },
+        "zh": {
+          "statement": "Rivin 问，从单位矩阵到 $n$-循环置换矩阵的测地线上，积和式的极限对数衰减率能否写成闭式。对实数 $0<t<1$，令 $\\delta(t)=\\min(t,1-t)$。区间内部的普适函数是否为\n\n$$f(t)=1-\\pi\\delta(t)\\cot\\bigl(\\pi\\delta(t)\\bigr)?$$\n\n具体来说，对每个固定的实数 $0<t<1$ 且 $t\\ne\\tfrac12$，当 $n\\to\\infty$ 时是否有 $r_n(t)\\to f(t)$？当 $m\\to\\infty$ 时，是否有 $r_{2m+1}(\\tfrac12)\\to 1$？\n\n在 $t=\\tfrac12$ 时，正偶数维的积和式为零，因此中点的实对数衰减率沿奇数维取极限。端点值 $f(0)=f(1)=0$ 由内部公式连续延拓得到。",
+          "title": "Rivin 关于循环置换测地线普适函数的开放问题 3",
+          "value": "该闭式给出了区间内部每个固定参数处积和式的精确指数衰减率，其中中点的衰减率由奇数维极限给出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Igor Rivin"
+        ],
+        "locator": "arXiv:2602.10141v3, §8.4, Open Problem 3, p. 19. The same question is stated in §8.2, p. 18. The matrix and rate are in §4.1, Eq. (2) and Observation 4, p. 7. Observation 5, pp. 7–8, distinguishes odd and even dimensions at the midpoint.",
+        "path": "README.md",
+        "prior_credit": "Igor Rivin poses the closed-form question and reports numerical evidence for the limiting curve and the midpoint behavior. The pinned TrureTuring development credits Guo-Niu Han’s generalized Scott identity for the finite permanent product and Faribault–Schuricht for the Gaudin determinant identity. CycleGeodesic.result3 proves the closed-form pointwise limit on the nonmidpoint interior and the odd-dimensional midpoint limit.",
+        "revision": "071f2051d28742ac3cb377ec1b35f801d96a498d",
+        "sha256": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4"
+      },
+      "state": "preparing",
+      "target_digest": "0c0005d1b36db8e40859f80fa90228a3055b2d591e47506193d8ff32ce0784af"
+    }
+  }
 }
