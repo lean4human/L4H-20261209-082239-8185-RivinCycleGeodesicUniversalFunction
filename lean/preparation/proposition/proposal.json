@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, use the complex matrix from Eq. (2), whose row and column indices $j,\\ell$ run from $0$ to $n-1$. For $0<t<1$ set\n\n$$\n\\bigl(\\gamma_n(t)\\bigr)_{j\\ell}\n  =\\frac{e^{2\\pi i t}-1}{n\\bigl(e^{2\\pi i(\\ell-j+t)/n}-1\\bigr)},",
+      "id": "cycle-matrix",
+      "lean_fragment": "noncomputable def rivinCycleGamma (n : ℕ) (t : ℝ) : Matrix (Fin n) (Fin n) ℂ := fun j l =>\n  (Complex.exp ((2 * Real.pi * t : ℝ) * Complex.I) - 1) /\n    ((n : ℂ) * (Complex.exp (((2 * Real.pi * ((l : ℝ) - (j : ℝ) + t)) / n : ℝ) *\n      Complex.I) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r_n(t)=-\\frac1n\\log\\bigl|\\operatorname{perm}(\\gamma_n(t))\\bigr|.\n$$\n\nHere $i^2=-1$, $\\operatorname{perm}$ is the matrix permanent, and $\\log$ is the natural real logarithm of its complex modulus, taken where the permanent is nonzero.",
+      "id": "negative-log-rate",
+      "lean_fragment": "noncomputable def rivinCycleRate (n : ℕ) (t : ℝ) : ℝ :=\n  -(1 / (n : ℝ)) * Real.log ‖(rivinCycleGamma n t).permanent‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $0<t<1$ let $\\delta(t)=\\min(t,1-t)$. Is the universal function on the interior given by\n\n$$f(t)=1-\\pi\\delta(t)\\cot\\bigl(\\pi\\delta(t)\\bigr)?$$",
+      "id": "cotangent-form",
+      "lean_fragment": "noncomputable def rivinCycleDelta (t : ℝ) : ℝ := min t (1 - t)\n\nnoncomputable def rivinCycleUniversal (t : ℝ) : ℝ :=\n  1 - Real.pi * rivinCycleDelta t * Real.cot (Real.pi * rivinCycleDelta t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, does $r_n(t)\\to f(t)$ as $n\\to\\infty$ for every fixed real $0<t<1$ with $t\\ne\\tfrac12$",
+      "id": "pointwise-interior-limit",
+      "lean_fragment": "(∀ t : ℝ, 0 < t → t < 1 → t ≠ 1 / 2 →\n    Tendsto (fun n : ℕ => rivinCycleRate n t) atTop (𝓝 (rivinCycleUniversal t)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and does $r_{2m+1}(\\tfrac12)\\to 1$ as $m\\to\\infty$?\n\nAt $t=\\tfrac12$ the permanent vanishes in positive even dimensions, so the real logarithmic rate at the midpoint is taken along odd dimensions.",
+      "id": "odd-midpoint-limit",
+      "lean_fragment": "Tendsto (fun m : ℕ => rivinCycleRate (2 * m + 1) (1 / 2)) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-071f2051d28742ac3cb377ec1b35f801d96a498d",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the limit at each fixed nonmidpoint interior time by a cotangent formula and proves the midpoint rate along the positive odd dimensions.",
+      "credit": "Igor Rivin posed the closed-form question in arXiv:2602.10141v3, §8.4(3), and supplied the numerical observations. The pinned TrureTuring development proves both limits as CycleGeodesic.result3. It credits Guo-Niu Han's generalized Scott identity for the finite product and Faribault and Schuricht for the Gaudin determinant identity.",
+      "motivation": "An exact rate explains the limiting curve for the permanent along the cycle geodesic and fixes the exponential decay at each interior time where the real logarithmic rate is defined.",
+      "statement": "Rivin asks for a closed form of the limiting logarithmic rate of the permanent along the geodesic from the identity to the $n$-cycle permutation matrix. For real $0<t<1$ let $\\delta(t)=\\min(t,1-t)$. Is the universal function on the interior given by\n\n$$f(t)=1-\\pi\\delta(t)\\cot\\bigl(\\pi\\delta(t)\\bigr)?$$\n\nPrecisely, does $r_n(t)\\to f(t)$ as $n\\to\\infty$ for every fixed real $0<t<1$ with $t\\ne\\tfrac12$, and does $r_{2m+1}(\\tfrac12)\\to 1$ as $m\\to\\infty$?\n\nAt $t=\\tfrac12$ the permanent vanishes in positive even dimensions, so the real logarithmic rate at the midpoint is taken along odd dimensions. The endpoint values $f(0)=f(1)=0$ describe the continuous extension of the interior formula.",
+      "title": "Rivin’s Open Problem 3 on the universal function of the cycle geodesic"
+    },
+    "zh": {
+      "contribution": "目标用余切闭式确定各固定非中点内点的极限，并给出沿正奇数维度的中点衰减率。",
+      "credit": "Igor Rivin 在 arXiv:2602.10141v3 第 8.4 节第 3 问提出求闭式的问题，并给出数值观察。固定版本的 TrureTuring 以 CycleGeodesic.result3 证明两项极限。该推导将有限乘积的代数来源归于 Guo-Niu Han 的推广 Scott 恒等式，将 Gaudin 行列式恒等式归于 Faribault 和 Schuricht。",
+      "motivation": "精确的衰减率说明循环置换测地线积和式的极限曲线，并确定实对数有定义时各固定内点的指数衰减速度。",
+      "statement": "Rivin 问，从单位矩阵到 $n$-循环置换矩阵的测地线上，积和式的极限对数衰减率能否写成闭式。对实数 $0<t<1$，令 $\\delta(t)=\\min(t,1-t)$。区间内部的普适函数是否为\n\n$$f(t)=1-\\pi\\delta(t)\\cot\\bigl(\\pi\\delta(t)\\bigr)?$$\n\n具体来说，对每个固定的实数 $0<t<1$ 且 $t\\ne\\tfrac12$，当 $n\\to\\infty$ 时是否有 $r_n(t)\\to f(t)$？当 $m\\to\\infty$ 时，是否有 $r_{2m+1}(\\tfrac12)\\to 1$？\n\n在 $t=\\tfrac12$ 时，正偶数维的积和式为零，因此中点的实对数衰减率沿奇数维取极限。端点值 $f(0)=f(1)=0$ 由内部公式连续延拓得到。",
+      "title": "Rivin 关于循环置换测地线普适函数的开放问题 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-082239-8185-RivinCycleGeodesicUniversalFunction",
+  "review_scope": {
+    "boundary_cases": "The dimension zero has no effect on atTop. The positive even midpoint has zero permanent. The literal entry quotient is used inside (0,1), and the formula extends through the endpoints by x cot(x) tending to one as x tends to zero.",
+    "correspondence": {
+      "conclusion": "The rate converges pointwise to 1−πδ cot(πδ) at each nonmidpoint interior t and converges to one along the odd-dimensional midpoint sequence.",
+      "correspondence": "Both Lean conjuncts use Tendsto atTop into the real neighborhood of the claimed value. The paper's displayed midpoint scale 2 exp(−n) gives limiting normalized negative logarithm one along odd n. The closed form takes the same value at one half.",
+      "definitions": "The complex circulant has Eq. (2)'s numerator, dimension factor and index difference ℓ−j+t. Mathlib supplies the permanent, complex norm, real natural logarithm and cotangent. The closed formula uses the minimum of t and 1−t.",
+      "hypotheses": "The time t is real and fixed within (0,1). Away from one half all sufficiently large natural dimensions apply. At one half the dimension runs over 2m+1 because positive even dimensions have zero permanent.",
+      "reviewer": "site-review-N2sCHO5ZjI-H6W9LjVQVWzlqQtSBL8YmQPChCylOov0",
+      "scope": "The target covers the closed-form question in §8.4(3) and its restatement in §8.2. The separate §8.4(2) signed midpoint expansion belongs to Problem 2. Observation 4's zero endpoint values are obtained by continuous extension of the interior formula.",
+      "source_statement": "Igor Rivin, arXiv:2602.10141v3, §8.4(3), p. 19, asks for the universal function's closed form. Section 8.2, p. 18, repeats the question. Section 4.1, Eq. (2) and Observations 4–5, pp. 7–8, define the matrix and rate and supply the midpoint context."
+    },
+    "dependencies": "The proposition imports Mathlib for matrices, permanent, real and complex analysis and topological limits. The separate proof submission expands these definitions to apply the pinned CycleGeodesic.result3, whose proof uses the finite product and the midpoint estimate.",
+    "domains": "Fin n indexes the rows and columns from zero through n−1. The entries are complex and both the rate and its limit are real. The midpoint dimension is a positive odd natural.",
+    "nonvacuity": "The nonmidpoint domain contains t=1/4 and t=3/4, with the same limit 1−π/4. All positive odd dimensions occur in the midpoint limit and the exact product is nonzero there.",
+    "preparer": "site-publication-071f2051d28742ac3cb377ec1b35f801d96a498d",
+    "reviewer": "site-review-N2sCHO5ZjI-H6W9LjVQVWzlqQtSBL8YmQPChCylOov0",
+    "source_sha256": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4",
+    "target_digest": "0c0005d1b36db8e40859f80fa90228a3055b2d591e47506193d8ff32ce0784af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Igor Rivin"
+    ],
+    "locator": "arXiv:2602.10141v3, §8.4, Open Problem 3, p. 19. The same question is stated in §8.2, p. 18. The matrix and rate are in §4.1, Eq. (2) and Observation 4, p. 7. Observation 5, pp. 7–8, distinguishes odd and even dimensions at the midpoint.",
+    "path": "README.md",
+    "prior_credit": "Igor Rivin poses the closed-form question and reports numerical evidence for the limiting curve and the midpoint behavior. The pinned TrureTuring development credits Guo-Niu Han’s generalized Scott identity for the finite permanent product and Faribault–Schuricht for the Gaudin determinant identity. CycleGeodesic.result3 proves the closed-form pointwise limit on the nonmidpoint interior and the odd-dimensional midpoint limit.",
+    "revision": "071f2051d28742ac3cb377ec1b35f801d96a498d",
+    "sha256": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4"
+  },
+  "source_digest": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4",
+  "sources": {
+    "README.md": {
+      "sha256": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Topology\nopen Filter\n\n/-- Rivin's explicit cycle-geodesic matrix, Eq. (2). -/\nnoncomputable def rivinCycleGamma (n : ℕ) (t : ℝ) : Matrix (Fin n) (Fin n) ℂ := fun j l =>\n  (Complex.exp ((2 * Real.pi * t : ℝ) * Complex.I) - 1) /\n    ((n : ℂ) * (Complex.exp (((2 * Real.pi * ((l : ℝ) - (j : ℝ) + t)) / n : ℝ) *\n      Complex.I) - 1))\n\nnoncomputable def rivinCycleRate (n : ℕ) (t : ℝ) : ℝ :=\n  -(1 / (n : ℝ)) * Real.log ‖(rivinCycleGamma n t).permanent‖\n\nnoncomputable def rivinCycleDelta (t : ℝ) : ℝ := min t (1 - t)\n\nnoncomputable def rivinCycleUniversal (t : ℝ) : ℝ :=\n  1 - Real.pi * rivinCycleDelta t * Real.cot (Real.pi * rivinCycleDelta t)\n\n/-- Rivin, arXiv:2602.10141v3, §8.4, Open Problem 3, in closed form. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  (∀ t : ℝ, 0 < t → t < 1 → t ≠ 1 / 2 →\n    Tendsto (fun n : ℕ => rivinCycleRate n t) atTop (𝓝 (rivinCycleUniversal t))) ∧\n  Tendsto (fun m : ℕ => rivinCycleRate (2 * m + 1) (1 / 2)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "0c0005d1b36db8e40859f80fa90228a3055b2d591e47506193d8ff32ce0784af"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite limit inputs can disregard n=0. At t=0 and t=1, Eq. (2)'s quotient can be singular and the paper supplies the endpoints as the geodesic's endpoint matrices.",
+      "clause": "cycle-matrix",
+      "conclusion": "The definition gives the exact complex entry in the paper's Eq. (2) for each in-scope triple n,j,ℓ and interior time.",
+      "definitions": "The Lean numerator is exp(2πit)−1. Its denominator is n times exp(2πi(ℓ−j+t)/n)−1 with the subtraction of one inside the parentheses multiplied by n. The real casts precede the index subtraction.",
+      "dependencies": "Complex.exp and Complex.I encode the complex exponential and imaginary unit. Fin n and its casts give the paper's zero-based index convention.",
+      "hypotheses": "For t in (0,1) the real number (ℓ−j+t)/n is strictly between −1 and 1 and differs from zero. The complex exponential in the denominator therefore differs from one.",
+      "nonvacuity": "For n=1 the only entry is indexed by j=ℓ=0. On the interior the numerator equals the nonzero denominator, so the matrix entry is one.",
+      "quantifiers": "Each positive integer dimension has rows and columns indexed by Fin n. The quotient applies to every such pair and each fixed real t strictly between zero and one.",
+      "scope_and_credit": "Rivin's §4.1 Eq. (2), p. 7, is the source of this matrix. At the pinned revision, CycleGeodesicProduct.lean lines 47–50 give the same definition as CycleGeodesic.gamma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.log is total in Lean. Positive even midpoint inputs are excluded by the target's quantification and the isolated zero-dimensional input has no effect on convergence.",
+      "clause": "negative-log-rate",
+      "conclusion": "The definition agrees with the negative log-modulus divided by n. Figure 3 plots the log-modulus divided by n and its ordinate at the midpoint has the opposite sign.",
+      "definitions": "Matrix.permanent sums over permutations. The complex norm takes its modulus before Real.log, and the scalar multiplier is minus the reciprocal of the real dimension.",
+      "dependencies": "The product factors 1−x+x exp(2πit), x=k/n, can vanish only at x=1/2 and t=1/2 in the interior. This validates the use of the ordinary logarithm on the limiting sequences.",
+      "hypotheses": "The permanent must be nonzero for an ordinary real logarithm. The exact finite product guarantees this in positive dimensions away from one half and in odd dimensions at one half.",
+      "nonvacuity": "For n=2 and t=1/4 the two-factor product has modulus 1/√2 and the rate is log(2)/4, confirming the sign and normalization on a positive-dimensional input.",
+      "quantifiers": "For each positive dimension and each interior t with nonzero permanent, the rate is the real scalar in Observation 4 and §8.2.",
+      "scope_and_credit": "Rivin gives the rate in Observation 4 and §8.2. The exact product used to verify nonvanishing is the pinned development's application of Han's generalized Scott identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At 0 and 1 the ordinary cotangent expression is singular. The manuscript's zero endpoint values are limits because x cot(x) tends to one. Direct endpoint evaluation of the total Lean auxiliary function gives one and is outside the target.",
+      "clause": "cotangent-form",
+      "conclusion": "The two auxiliary definitions implement the manuscript's explicit proposed f(t). The midpoint expression gives one since cot(π/2)=0.",
+      "definitions": "The first auxiliary definition chooses the smaller of t and 1−t. The second uses the real cotangent of π times that value, with a leading one and the stated subtraction.",
+      "dependencies": "The closed form follows upstream by evaluating the limit of the left Riemann sums of −log|1−x+x exp(2πit)|. Mathlib supplies min, Real.pi and Real.cot.",
+      "hypotheses": "The interior condition gives 0<δ≤1/2. The cotangent argument lies in (0,π/2], where its sine denominator is positive.",
+      "nonvacuity": "At t=1/4 the value is 1−π/4. The value at 3/4 is identical by the minimum definition, as is the pair of values at any reflected interior times.",
+      "quantifiers": "The proposed cotangent formula is evaluated for every fixed real interior parameter in the first conjunct. Its midpoint value also agrees with the second conjunct's limit.",
+      "scope_and_credit": "Rivin asks for the closed form. The proposed expression is derived in the pinned TrureTuring development, where CycleGeodesicScaling.lean lines 53–57 define the same functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The atTop filter ignores finitely many natural dimensions, including zero. The endpoint values and the odd-dimensional midpoint limit are handled by the boundary convention and the second conjunct respectively.",
+      "clause": "pointwise-interior-limit",
+      "conclusion": "For each admissible t, the normalized negative log-modulus tends to the stated cotangent expression as n tends to infinity.",
+      "definitions": "Tendsto from atTop to 𝓝 of rivinCycleUniversal t is ordinary real sequential convergence of the normalized log-rate with t held fixed.",
+      "dependencies": "This conjunct uses the cycle matrix, negative log-rate and cotangent expression checked above. The upstream product and continuity of the log-integrand give the corresponding pointwise Riemann-sum argument.",
+      "hypotheses": "The three implications encode 0<t<1 and t≠1/2. They match the frozen manuscript and exclude the midpoint inputs where positive even dimensions have zero permanent.",
+      "nonvacuity": "Both t=1/4 and t=3/4 satisfy all three hypotheses. Each then yields an actual limit over an unbounded sequence with every sufficiently large dimension present.",
+      "quantifiers": "The universal binder picks a fixed real time before the limit. The natural-dimensional sequence runs through all dimensions at infinity at each admissible fixed time.",
+      "scope_and_credit": "This is the requested closed form in Rivin's §8.4(3) at the nonmidpoint interior points. The first branch of the pinned CycleGeodesic.result3 proves it under exactly these hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive even n the factor k=n/2 is zero. The parametrization starts at n=1, and that first term has no effect on the stated limit.",
+      "clause": "odd-midpoint-limit",
+      "conclusion": "The odd-dimensional midpoint rate converges to one. The paper's asymptotic factor 2 exp(−n) with relative error of order 1/n gives exactly this normalized logarithmic limit.",
+      "definitions": "The sequence applies the same negative log-rate to n=2m+1 and t=1/2, with convergence in the real topology to the constant one.",
+      "dependencies": "The exact product, its positive odd-dimensional amplitude and the upstream midpoint error estimate support the logarithmic limit used in CycleGeodesic.result3.",
+      "hypotheses": "Oddness is built into the dimension. In the finite product at t=1/2 the factors are proportional to n−2k, all nonzero for odd n.",
+      "nonvacuity": "The odd dimensions 1, 3, 5 and so on are unbounded, and their exact midpoint permanents are all nonzero, so the real log-rates are defined.",
+      "quantifiers": "The parameter is exactly one half and m ranges over all naturals at infinity. The resulting dimensions 2m+1 enumerate the positive odd dimensions in order.",
+      "scope_and_credit": "Observation 5 gives the parity distinction. The signed expansion and even vanishing have their own statement CycleGeodesic.result2. The second branch of result3 proves the logarithmic limit used here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e78e3776f591dc9e9195b137c4fe34f9da15d290008b9d48e432dad4e02e38d",
+  "repository": "lean4human/L4H-20261209-082239-8185-RivinCycleGeodesicUniversalFunction",
+  "reviewer_operation": "site-review-N2sCHO5ZjI-H6W9LjVQVWzlqQtSBL8YmQPChCylOov0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned paper asks in §8.4(3), p. 19, to find a closed form for f(t), and repeats the question in §8.2, p. 18. Section 4.1 gives the literal complex matrix in Eq. (2), the negative normalized log-modulus and limit in Observation 4, and the odd/even midpoint distinction in Observation 5. The frozen manuscript supplies the proposed cotangent answer. Its Lean target asserts that answer for every fixed interior time except one half, together with the midpoint limit along the odd dimensions used by the source for the midpoint scaling. The positive even midpoint permanent is zero, so a real logarithmic limit there has no role in this formulation. At the endpoints the geodesic matrices are permutations with permanent one, and the cotangent expression extends continuously with value zero, in agreement with Observation 4. The endpoint values, symmetry and quadratic onset are consequences or context for the closed form. Problem 2 separately asks for the sharper signed odd-dimensional midpoint expansion. Rivin posed the question and reported the observations. The pinned TrureTuring theorem proves both stated limit conjuncts.",
+  "source_digest": "ba042e1889b5948279ff3236ed785c62e05b3ba1be0a471793295954d5e728d4",
+  "target_id": "proposition"
+}
